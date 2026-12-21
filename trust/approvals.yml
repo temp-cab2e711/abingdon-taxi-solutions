@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/resolveinterim/aitrustbom-releases/main/schema/approvals/v1.json
-approved_graph_sha: 3d2b6d3327715de6b3178306d065b44ebd49053263908ea530537e296c019c2f
+approved_graph_sha: cd1447b91ab34ffa65926ea22a1a4194df753f11877f52a3c289243ddc5224c0
 approved_by: "anon@users.noreply.github.com"
-approved_at: 2026-12-21T11:01:47Z
+approved_at: 2026-12-21T11:44:37Z
 high_risk: no
 article_50: yes
