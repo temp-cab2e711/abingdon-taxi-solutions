@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "synthetic-driver-earnings": {
+      "command": "driver-earnings-mcp"
+    }
+  }
+}
