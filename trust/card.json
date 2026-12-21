@@ -1,14 +1,14 @@
 {
   "schema_version": 3,
   "hash_version": 2,
-  "graph_sha": "3d2b6d3327715de6b3178306d065b44ebd49053263908ea530537e296c019c2f",
+  "graph_sha": "cd1447b91ab34ffa65926ea22a1a4194df753f11877f52a3c289243ddc5224c0",
   "system": {
     "name": "abingdon-taxi-solutions",
     "customer_facing_name": "abingdon-taxi-solutions"
   },
   "repo": "abingdon-taxi-solutions",
-  "commit": "f91cc76036cae208edeaff7c19fb9cc7677f00c3",
-  "scanned_at": "2026-12-21T10:52:56.9184116+00:00",
+  "commit": "c823be76125ec8ba01c2bafe9d4c9124ea723e78",
+  "scanned_at": "2026-12-21T11:44:37.9520632+00:00",
   "cli_version": "1.3.0",
   "detector_packs": [
     {
@@ -103,7 +103,21 @@
     }
   ],
   "tools": [],
-  "mcp_servers": [],
+  "mcp_servers": [
+    {
+      "name": "synthetic-driver-earnings",
+      "command": "driver-earnings-mcp",
+      "source": "inferred",
+      "evidence": [
+        {
+          "path": "mcp.json",
+          "start_line": 3,
+          "detector_pack": "assist-js",
+          "rule": "mcp-config"
+        }
+      ]
+    }
+  ],
   "data_flows": [],
   "controls": [],
   "eval_gates": [],
@@ -182,7 +196,21 @@
       ]
     }
   ],
-  "ai_assets": [],
+  "ai_assets": [
+    {
+      "kind": "mcp_configuration",
+      "path": "mcp.json",
+      "sha256": "ea00b2360d0f9fcf6ecad4f88a05e618d2416345838343b6f8ceccc167275c7e",
+      "source": "inferred",
+      "evidence": [
+        {
+          "path": "mcp.json",
+          "detector_pack": "assist-js",
+          "rule": "ai-asset"
+        }
+      ]
+    }
+  ],
   "data_stores": [],
   "findings": [],
   "classification": {
