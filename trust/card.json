@@ -1,14 +1,14 @@
 {
   "schema_version": 3,
   "hash_version": 2,
-  "graph_sha": "18eeb2a22e4c673a2c6df4381f6890b559887e69782afc66f724fe52b1be8343",
+  "graph_sha": "3d2b6d3327715de6b3178306d065b44ebd49053263908ea530537e296c019c2f",
   "system": {
     "name": "abingdon-taxi-solutions",
     "customer_facing_name": "abingdon-taxi-solutions"
   },
   "repo": "abingdon-taxi-solutions",
-  "commit": "127c0aa8282963e049408645bfa1aa7559eca4ae",
-  "scanned_at": "2026-12-21T10:33:05.0459248+00:00",
+  "commit": "f91cc76036cae208edeaff7c19fb9cc7677f00c3",
+  "scanned_at": "2026-12-21T10:52:56.9184116+00:00",
   "cli_version": "1.3.0",
   "detector_packs": [
     {
@@ -50,9 +50,36 @@
   ],
   "models": [
     {
+      "provider": "gemini",
+      "model_id": "gemini-2.5-flash",
+      "region": "europe-west2",
+      "source": "manual",
+      "evidence": [
+        {
+          "path": "config/models.yaml",
+          "start_line": 2,
+          "detector_pack": "assist-js",
+          "rule": "model:gemini"
+        },
+        {
+          "path": "requirements.txt",
+          "start_line": 2,
+          "detector_pack": "assist-python",
+          "rule": "package:requirements:google-genai",
+          "package": "google-genai",
+          "version": "1.41.0"
+        },
+        {
+          "path": "trust/manual.yml",
+          "start_line": 9
+        }
+      ]
+    },
+    {
       "provider": "openai",
       "model_id": "gpt-4o-mini",
-      "source": "inferred",
+      "region": "eu",
+      "source": "manual",
       "evidence": [
         {
           "path": "config/models.yaml",
@@ -67,6 +94,10 @@
           "rule": "package:requirements:openai",
           "package": "openai",
           "version": "1.109.1"
+        },
+        {
+          "path": "trust/manual.yml",
+          "start_line": 5
         }
       ]
     }
@@ -77,53 +108,83 @@
   "controls": [],
   "eval_gates": [],
   "eval_results": [],
-  "subprocessors": [],
-  "data_handling": [],
-  "ai_assets": [],
-  "data_stores": [],
-  "findings": [
+  "subprocessors": [
     {
-      "id": "region-unknown",
-      "severity": "medium",
-      "message": "The deployment region for openai could not be determined.",
-      "path": "requirements.txt",
-      "source": "inferred",
+      "provider": "gemini",
+      "party": "Example Driver Model Provider Ltd",
+      "purpose": "model inference for driver contract and earnings questions",
+      "location": "United Kingdom",
+      "dpa_path": "trust/providers/gemini.md",
+      "source": "manual",
       "evidence": [
         {
-          "path": "requirements.txt",
-          "start_line": 1,
-          "detector_pack": "assist-python",
-          "rule": "package:requirements:openai",
-          "package": "openai",
-          "version": "1.109.1"
-        }
-      ],
-      "subject": "openai"
-    },
-    {
-      "id": "subprocessor-undeclared",
-      "severity": "medium",
-      "message": "Provider \u0027openai\u0027 has no declared subprocessor.",
-      "source": "inferred",
-      "evidence": [
-        {
-          "path": "config/models.yaml",
-          "start_line": 1,
-          "detector_pack": "assist-js",
-          "rule": "model:openai"
+          "path": "trust/providers/gemini.md"
         },
         {
-          "path": "requirements.txt",
-          "start_line": 1,
-          "detector_pack": "assist-python",
-          "rule": "package:requirements:openai",
-          "package": "openai",
-          "version": "1.109.1"
+          "path": "trust/subprocessors.yml",
+          "start_line": 9
         }
-      ],
-      "subject": "openai"
+      ]
+    },
+    {
+      "provider": "openai",
+      "party": "Example Rider Model Provider Ltd",
+      "purpose": "model inference for rider booking support",
+      "location": "European Union",
+      "dpa_path": "trust/providers/openai.md",
+      "source": "manual",
+      "evidence": [
+        {
+          "path": "trust/providers/openai.md"
+        },
+        {
+          "path": "trust/subprocessors.yml",
+          "start_line": 4
+        }
+      ]
     }
   ],
+  "data_handling": [
+    {
+      "provider": "gemini",
+      "retention": "days",
+      "retention_days": 30,
+      "training_use": "none",
+      "deletion_path": "trust/providers/gemini.md",
+      "source": "manual",
+      "evidence": [
+        {
+          "path": "trust/manual.yml",
+          "start_line": 22
+        },
+        {
+          "path": "trust/providers/gemini.md",
+          "start_line": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "retention": "days",
+      "retention_days": 30,
+      "training_use": "none",
+      "deletion_path": "trust/providers/openai.md",
+      "source": "manual",
+      "evidence": [
+        {
+          "path": "trust/manual.yml",
+          "start_line": 16
+        },
+        {
+          "path": "trust/providers/openai.md",
+          "start_line": 1
+        }
+      ]
+    }
+  ],
+  "ai_assets": [],
+  "data_stores": [],
+  "findings": [],
   "classification": {
     "high_risk": "unknown",
     "article_50": "unknown"
