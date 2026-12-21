@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/resolveinterim/aitrustbom-releases/main/schema/manual/v1.json
+# Add only facts that repository detection cannot observe.
+# Every declaration requires a reason.
+not_in_scope: []
+models: []
+tools: []
+data_classes: []
